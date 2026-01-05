@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Comics Universe | About Characters</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dc-red: #d80027;
+            --dc-dark-red: #9a0000;
+            --dc-black: #0c0c0c;
+            --dc-gray: #1a1a1a;
+            --dc-light: #f8f9fa;
+            --dc-yellow: #ffd700;
+            --dc-blue: #0066cc;
+        }
+        
+        body {
+            background-color: var(--dc-black);
+            color: var(--dc-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 0;
+            margin: 0;
+        }
+        
+        /* Navigation - ATAS */
+        .navbar-custom {
+            background-color: var(--dc-black) !important;
+            border-bottom: 3px solid var(--dc-red);
+            box-shadow: 0 4px 12px rgba(216, 0, 39, 0.3);
+            padding: 0.5rem 0;
+        }
+        
+        .navbar-brand {
+            color: var(--dc-red) !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            padding-left: 1rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--dc-yellow);
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            color: var(--dc-light) !important;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem !important;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--dc-red);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Banner - DI BAWAH NAVBAR */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin-top: 0;
+        }
+        
+        .banner-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: brightness(0.7);
+            border-bottom: 5px solid var(--dc-red);
+        }
+        
+        .banner-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+            width: 90%;
+        }
+        
+        .banner-title {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--dc-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+        
+        .banner-subtitle {
+            font-size: 2rem;
+            color: var(--dc-yellow);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        
+        .banner-btn {
+            background-color: var(--dc-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .banner-btn:hover {
+            background-color: var(--dc-dark-red);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(216, 0, 39, 0.4);
+        }
+        
+        /* Main Content */
+        .content-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            color: var(--dc-red);
+            border-bottom: 2px solid var(--dc-red);
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-custom {
+            background-color: var(--dc-gray);
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(216, 0, 39, 0.2);
+            border-color: var(--dc-red);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-title {
+            color: var(--dc-yellow);
+        }
+        
+        .btn-dc {
+            background-color: var(--dc-red);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-dc:hover {
+            background-color: var(--dc-dark-red);
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .footer-custom {
+            background-color: var(--dc-gray);
+            border-top: 3px solid var(--dc-red);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-title {
+            color: var(--dc-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            background-color: var(--dc-black);
+            color: #aaa;
+            padding: 1rem 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        /* Character Cards */
+        .character-card {
+            background: linear-gradient(145deg, #1a1a1a, #222);
+            border-radius: 10px;
+            overflow: hidden;
+            border-left: 5px solid var(--dc-red);
+        }
+        
+        .character-icon {
+            font-size: 2.5rem;
+            color: var(--dc-red);
+            margin-bottom: 1rem;
+        }
+        
+        /* Time Display */
+        .time-display {
+            background-color: var(--dc-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--dc-red);
+            text-align: center;
+        }
+        
+        .time-title {
+            color: var(--dc-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        #current-time {
+            color: var(--dc-red);
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .banner-title {
+                font-size: 3.5rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .banner-title {
+                font-size: 2.5rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .banner-img {
+                height: 300px;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem !important;
+                margin: 2px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .banner-title {
+                font-size: 2rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1rem;
+            }
+            
+            .banner-img {
+                height: 250px;
+            }
+            
+            .banner-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <!-- Navigation - ATAS -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="aboutchardc.html">
+                <i class="fas fa-bolt"></i> DC UNIVERSE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="aboutchardcIindex.html">About us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallerydcindex.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contactdcindex.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Banner - DI BAWAH NAVBAR -->
+    <div class="banner-container">
+        <img src="https://i.pinimg.com/736x/d8/66/62/d86662acb9f85e340fe0167d7d2ab372.jpg" 
+             class="banner-img" alt="DC Universe Banner">
+        <div class="banner-overlay">
+            <div class="banner-title">DC UNIVERSE</div>
+            <div class="banner-subtitle">Where Heroes Are Born</div>
+            <a href="#content" class="btn banner-btn">
+                <i class="fas fa-chevron-down me-2"></i> Explore Universe
+            </a>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="container content-section" id="content">
+        <!-- Welcome Section -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="section-title">Welcome to DC Universe</h1>
+                <p class="lead">
+                    Jelajahi dunia DC Comics yang luar biasa, rumah bagi para superhero ikonik, penjahat yang memikat,
+                    dan kisah-kisah epik yang telah mendefinisikan generasi budaya pop. Dari jalanan gelap Gotham
+                    hingga menara-menara berkilauan Metropolis, temukan karakter-karakter yang telah menjadi legenda.
+                </p>
+                <a href="aboutchardcIindex.html" class="btn btn-dc btn-lg mt-3">
+                    <i class="fas fa-users me-2"></i> Explore Characters
+                </a>
+            </div>
+        </div>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <h2 class="text-center mb-5">Iconic DC Characters</h2>
+
+        <!-- Character 1 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-4">
+                <img src="https://i.pinimg.com/1200x/5e/40/25/5e4025234a0d0ad086a213b1cb763ca5.jpg" class="img-fluid rounded" alt="Superman">
+            </div>
+            <div class="col-md-8">
+                <h3>Superman</h3>
+                <p><strong>Nama Asli:</strong> Kal-El / Clark Kent</p>
+                <p><strong>Asal:</strong> Krypton</p>
+                <p>Superman adalah salah satu makhluk terkuat di Bumi. Dikirim ke Bumi dari planet Krypton yang sekarat, ia dibesarkan sebagai Clark Kent oleh Jonathan dan Martha Kent di Smallville, Kansas. Ia menggunakan kemampuannya yang luar biasa untuk melindungi umat manusia sebagai simbol harapan dan keadilan.</p>
+                <p><strong>Kemampuan:</strong> Kekuatan super, terbang, penglihatan panas, napas pembeku, kekebalan.</p>
+            </div>
+        </div>
+
+        <!-- Character 2 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-8">
+                <h3>Batman</h3>
+                <p><strong>Nama Asli:</strong> Bruce Wayne</p>
+                <p><strong>Asal:</strong> Gotham City</p>
+                <p>Setelah menyaksikan pembunuhan orang tuanya saat masih kecil, Bruce Wayne mendedikasikan hidupnya untuk memerangi kejahatan. Tanpa kekuatan super, ia mengandalkan kecerdasan, keterampilan bela diri, teknologi, dan kekayaannya untuk melindungi Kota Gotham sebagai Ksatria Kegelapan.</p>
+                <p><strong>Kemampuan:</strong> Detektif ulung, kondisi fisik prima, ahli bela diri, teknologi canggih.</p>
+            </div>
+            <div class="col-md-4">
+                <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid rounded" alt="Batman">
+            </div>
+        </div>
+
+        <!-- Character 3 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-4">
+                <img src="https://i.pinimg.com/736x/e7/d8/4a/e7d84a17b0a438a12226879d9f8dbc66.jpg" class="img-fluid rounded" alt="Wonder Woman">
+            </div>
+            <div class="col-md-8">
+                <h3>Wonder Woman</h3>
+                <p><strong>Nama Asli:</strong> Putri Diana</p>
+                <p><strong>Asal:</strong> Themyscira</p>
+                <p>Diana adalah seorang putri pejuang Amazon dan salah satu pahlawan terkuat di DC Universe. Dia meninggalkan pulau asalnya, Themyscira, untuk membantu umat manusia selama Perang Dunia I dan sejak itu menjadi pejuang perdamaian dan keadilan.</p>
+                <p><strong>Kemampuan:</strong> Super strength, flight, combat skills, Lasso of Truth, indestructible bracelets.</p>
+            </div>
+        </div>
+
+        <!-- Character 4 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-8">
+                <h3>The Flash</h3>
+                <p><strong>Nama Asli :</strong> Barry Allen</p>
+                <p><strong>Asal:</strong> Central City</p>
+                <p>Barry Allen mendapatkan kecepatan super setelah tersambar petir dan terkena tumpahan bahan kimia. Sebagai Flash, ia dapat berlari dengan kecepatan luar biasa, menembus benda padat dengan getaran, dan bahkan melakukan perjalanan menembus waktu..</p>
+                <p><strong>Kemampuan:</strong> Super-speed, time travel, phasing through objects, speed force manipulation.</p>
+            </div>
+            <div class="col-md-4">
+                <img src="https://i.pinimg.com/1200x/f7/e2/22/f7e222b8be3bfc3778dacd58888f2c53.jpg" class="img-fluid rounded" alt="The Flash">
+            </div>
+        </div>
+
+         <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="time-display">
+                    <div class="time-title">
+                        <i class="fas fa-clock me-2"></i> Current Date & Time
+                    </div>
+                    <div id="current-time">Loading time...</div>
+                    <div class="mt-3">
+                        <small class="text-muted">This time display is generated with JavaScript as required in the assignment</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+     <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>DC Comics Universe</h5>
+                    <p>Exploring the world of heroes and legends since 1934.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        &copy; <span id="current-year"></span> Muhammad Alfi Surur - 251011700307 - 01SIFP005<br>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+   <!-- Custom JavaScript -->
+    <script>
+        // Function to update current time
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            
+            const timeString = now.toLocaleDateString('id-ID', options);
+            const timeElement = document.getElementById('current-time');
+            
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+        
+        // Function to set current year in footer
+        function setCurrentYear() {
+            const yearElement = document.getElementById('current-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+        }
+        
+        // Function to show comic details in modal (SIMPLE VERSION)
+        function showComicDetails(title, description) {
+            // Simple alert for now
+            alert(`${title}\n\n${description}\n\nKlik OK untuk menutup.`);
+        }
+        
+        // Function to filter comics by category
+        function setupFilter() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const comicItems = document.querySelectorAll('.comic-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter items
+                    comicItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update time immediately and every second
+            updateTime();
+            setInterval(updateTime, 1000);
+            
+            // Set current year
+            setCurrentYear();
+            
+            // Setup filter functionality
+            setupFilter();
+            
+            // Set active nav link
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Comics - Gallery Komik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --dc-red: #d80027;
+            --dc-dark-red: #9a0000;
+            --dc-black: #0c0c0c;
+            --dc-gray: #1a1a1a;
+            --dc-light: #f8f9fa;
+            --dc-yellow: #ffd700;
+            --dc-blue: #0066cc;
+        }
+        
+        body {
+            background-color: var(--dc-black);
+            color: var(--dc-light);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 0;
+            margin: 0;
+        }
+        
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
+        }
+        
+        /* Navigation */
+        .navbar-custom {
+            background-color: var(--dc-black) !important;
+            border-bottom: 3px solid var(--dc-red);
+            box-shadow: 0 4px 12px rgba(216, 0, 39, 0.3);
+            padding: 0.5rem 0;
+        }
+        
+        .navbar-brand {
+            color: var(--dc-red) !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+            padding-left: 1rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--dc-yellow);
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            color: var(--dc-light) !important;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem !important;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--dc-red);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Banner */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin-top: 0;
+        }
+        
+        .banner-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: brightness(0.7);
+            border-bottom: 5px solid var(--dc-red);
+        }
+        
+        .banner-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+            width: 90%;
+        }
+        
+        .banner-title {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--dc-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+        
+        .banner-subtitle {
+            font-size: 2rem;
+            color: var(--dc-yellow);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        
+        /* Gallery Styles */
+        .gallery-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            color: var(--dc-red);
+            border-bottom: 2px solid var(--dc-red);
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+        
+        .comic-card {
+            background-color: var(--dc-gray);
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 2rem;
+        }
+        
+        .comic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(216, 0, 39, 0.3);
+            border-color: var(--dc-red);
+        }
+        
+        .comic-cover {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--dc-red);
+        }
+        
+        .comic-info {
+            padding: 1.5rem;
+        }
+        
+        .comic-title {
+            color: var(--dc-yellow);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comic-meta {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .comic-description {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .comic-highlights {
+            background-color: rgba(216, 0, 39, 0.1);
+            border-left: 3px solid var(--dc-red);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+        
+        .btn-dc {
+            background-color: var(--dc-red);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .btn-dc:hover {
+            background-color: var(--dc-dark-red);
+            transform: scale(1.05);
+        }
+        
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background-color: var(--dc-gray);
+            color: var(--dc-light);
+            border: 2px solid var(--dc-red);
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--dc-red);
+            color: white;
+        }
+        
+        /* Time Display */
+        .time-display {
+            background-color: var(--dc-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid var(--dc-red);
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .time-title {
+            color: var(--dc-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        #current-time {
+            color: var(--dc-red);
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        .footer-custom {
+            background-color: var(--dc-gray);
+            border-top: 3px solid var(--dc-red);
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-title {
+            color: var(--dc-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            background-color: var(--dc-black);
+            color: #aaa;
+            padding: 1rem 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .banner-title {
+                font-size: 3.5rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .comic-cover {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .banner-title {
+                font-size: 2.5rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .banner-img {
+                height: 300px;
+            }
+            
+            .comic-cover {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .banner-title {
+                font-size: 2rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1rem;
+            }
+            
+            .banner-img {
+                height: 250px;
+            }
+            
+            .comic-cover {
+                height: 200px;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="gallerydc.html">
+                <i class="fas fa-bolt"></i> DC COMICS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="aboutchardcIindex.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallerydcindex.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contactdcindex.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Banner -->
+    <div class="banner-container">
+        <img src="https://i.pinimg.com/736x/d8/66/62/d86662acb9f85e340fe0167d7d2ab372.jpg" 
+             class="banner-img" alt="DC Comics Gallery Banner">
+        <div class="banner-overlay">
+            <div class="banner-title">GALLERY KOMIK</div>
+            <div class="banner-subtitle">Cover Legendaris & Cerita Ikonik</div>
+        </div>
+    </div>
+     <!-- Main Content -->
+    <main class="container content-section" id="content">
+        <!-- Welcome Section -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="section-title">Welcome to DC Universe</h1>
+                <p class="lead">
+                    Jelajahi dunia DC Comics yang luar biasa, rumah bagi para superhero ikonik, penjahat yang memikat,
+                    dan kisah-kisah epik yang telah mendefinisikan generasi budaya pop. Dari jalanan gelap Gotham
+                    hingga menara-menara berkilauan Metropolis, temukan karakter-karakter yang telah menjadi legenda.
+                </p>
+                <a href="aboutchardcIindex.html" class="btn btn-dc btn-lg mt-3">
+                    <i class="fas fa-users me-2"></i> Explore Characters
+                </a>
+            </div>
+        </div>
+    
+    <!-- Gallery Content -->
+    <main class="container gallery-section">
+        <h1 class="section-title text-center">Koleksi Komik DC</h1>
+        
+        <!-- Filter -->
+        <div class="filter-buttons">
+            <button type="button" class="filter-btn active" data-filter="all">Semua Komik</button>
+            <button type="button" class="filter-btn" data-filter="golden">Era Emas</button>
+            <button type="button" class="filter-btn" data-filter="silver">Era Perak</button>
+            <button type="button" class="filter-btn" data-filter="modern">Era Modern</button>
+            <button type="button" class="filter-btn" data-filter="crossover">Crossover</button>
+        </div>
+        
+        <!-- Comic 1: Action Comics #1 -->
+        <div class="row comic-item" data-category="golden">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/736x/a1/db/70/a1db7035e48ec6561efc14b035847832.jpg" 
+                                 class="comic-cover" alt="Action Comics #1">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">ACTION COMICS #1</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> Juni 1938</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Siegel & Shuster</span>
+                                    <span><i class="fas fa-tag me-1"></i> Era Emas</span>
+                                </div>
+                                <p class="comic-description">
+                                    Komik yang memulai segalanya! Action Comics #1 menandai penampilan pertama Superman, 
+                                    superhero pertama di dunia. Isu ini memperkenalkan Clark Kent, Lois Lane, dan Daily Planet. 
+                                    Cover menunjukkan Superman mengangkat mobil di atas kepalanya, menampilkan kekuatan supernya.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Penampilan pertama Superman</li>
+                                        <li>Memperkenalkan genre superhero</li>
+                                        <li>Salah satu komik paling berharga dalam sejarah</li>
+                                        <li>Menetapkan template untuk semua komik superhero</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('Action Comics #1', 'Komik ini dianggap sebagai komik paling penting sepanjang masa. Diterbitkan pada Juni 1938, komik ini memperkenalkan Superman ke dunia dan menciptakan genre superhero.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comic 2: Batman #1 -->
+        <div class="row comic-item" data-category="golden">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/1200x/53/87/8c/53878cfb1bc9502ce0e1ebf7f6c3d9ce.jpg" 
+                                 class="comic-cover" alt="Batman #1">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">BATMAN #1</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> Musim Semi 1940</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Bob Kane & Bill Finger</span>
+                                    <span><i class="fas fa-tag me-1"></i> Era Emas</span>
+                                </div>
+                                <p class="comic-description">
+                                    Komik solo pertama yang menampilkan Batman, memperkenalkan elemen ikonik seperti Batmobile, 
+                                    Batcave, dan utility belt Batman. Isu ini juga menandai penampilan pertama 
+                                    dua penjahat paling terkenal Batman: The Joker dan Catwoman.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Penampilan pertama The Joker</li>
+                                        <li>Penampilan pertama Catwoman (sebagai The Cat)</li>
+                                        <li>Pengenalan Batmobile dan Batcave</li>
+                                        <li>Seri solo Batman pertama</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('Batman #1', 'Batman #1 adalah komik pertama yang didedikasikan sepenuhnya untuk Dark Knight. Meskipun Batman telah muncul sebelumnya di Detective Comics #27, isu ini menetapkan banyak elemen ikonik dari mitos Batman.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comic 3: The Flash #123 -->
+        <div class="row comic-item" data-category="silver">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/736x/75/13/9b/75139bb47012c0993f63645a33b29a45.jpg" 
+                                 class="comic-cover" alt="The Flash #123">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">THE FLASH #123</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> September 1961</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Gardner Fox & Carmine Infantino</span>
+                                    <span><i class="fas fa-tag me-1"></i> Era Perak</span>
+                                </div>
+                                <p class="comic-description">
+                                    "Flash of Two Worlds" - Isu yang mengubah segalanya dengan memperkenalkan konsep multiverse 
+                                    ke DC Comics. Barry Allen (The Flash) bertemu Jay Garrick (Golden Age Flash) dari Earth-Two, 
+                                    menetapkan bahwa banyak alam semesta ada dalam kontinuitas DC.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Memperkenalkan konsep DC Multiverse</li>
+                                        <li>Pertemuan pertama Flash Era Perak dan Era Emas</li>
+                                        <li>Menciptakan kontinuitas Earth-Two</li>
+                                        <li>Membuka jalan untuk crossover masa depan</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('The Flash #123', 'The Flash #123 adalah salah satu komik paling penting dalam sejarah DC. Isu ini memperkenalkan konsep multiverse dengan membuat Barry Allen memasuki Earth-Two, di mana dia bertemu Flash asli, Jay Garrick.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comic 4: Crisis on Infinite Earths #1 -->
+        <div class="row comic-item" data-category="crossover">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/1200x/82/39/d0/8239d0c59a11f1aff28c0678abb916fe.jpg" 
+                                 class="comic-cover" alt="Crisis on Infinite Earths #1">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">CRISIS ON INFINITE EARTHS #1</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> April 1985</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Marv Wolfman & George Pérez</span>
+                                    <span><i class="fas fa-tag me-1"></i> Crossover</span>
+                                </div>
+                                <p class="comic-description">
+                                    Isu pertama dari seri epik 12 bagian yang membentuk ulang seluruh DC Universe. 
+                                    Pahlawan dari banyak Earth bersatu untuk melawan Anti-Monitor, yang menghancurkan seluruh 
+                                    alam semesta. Seri ini menyederhanakan kontinuitas DC dengan menggabungkan banyak Earth menjadi satu.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Crossover pertama DC yang melibatkan seluruh universe</li>
+                                        <li>Kematian Supergirl dan The Flash (Barry Allen)</li>
+                                        <li>Menggabungkan banyak Earth menjadi satu DC Universe</li>
+                                        <li>Menampilkan hampir setiap karakter DC</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('Crisis on Infinite Earths #1', 'Crisis on Infinite Earths #1 memulai serial terbatas yang mengubah DC Universe selamanya. Ditulis oleh Marv Wolfman dengan seni oleh George Pérez, seri ini dibuat untuk menyederhanakan kontinuitas multiverse DC yang kompleks.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comic 5: The Dark Knight Returns #1 -->
+        <div class="row comic-item" data-category="modern">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/1200x/bb/30/19/bb30196445da2e119ab3eede59cb0368.jpg" 
+                                 class="comic-cover" alt="The Dark Knight Returns #1">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">THE DARK KNIGHT RETURNS #1</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> Februari 1986</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Frank Miller</span>
+                                    <span><i class="fas fa-tag me-1"></i> Era Modern</span>
+                                </div>
+                                <p class="comic-description">
+                                    Serial terbatas yang mengubah segalanya oleh Frank Miller yang mendefinisikan ulang Batman 
+                                    untuk generasi baru. Berlatar di masa depan distopia, Bruce Wayne yang sudah tua kembali 
+                                    sebagai Batman setelah pensiun 10 tahun. Pengambilan gelap dan keras pada Batman ini 
+                                    mempengaruhi banyak adaptasi.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Penggambaran Batman yang gelap dan keras</li>
+                                        <li>Mempengaruhi film dan acara Batman</li>
+                                        <li>Memperkenalkan Carrie Kelley sebagai Robin</li>
+                                        <li>Pertempuran epik antara Batman dan Superman</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('The Dark Knight Returns #1', 'The Dark Knight Returns #1 oleh Frank Miller merevolusi penceritaan komik. Serial terbatas ini menampilkan Batman yang lebih tua dan lebih brutal keluar dari pensiun di Kota Gotham yang distopia.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comic 6: Watchmen #1 -->
+        <div class="row comic-item" data-category="modern">
+            <div class="col-lg-12">
+                <div class="comic-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://i.pinimg.com/1200x/c8/51/5e/c8515ec44d3a556ce3c1bd3ba3fa92b2.jpg" 
+                                 class="comic-cover" alt="Watchmen #1">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="comic-info">
+                                <h3 class="comic-title">WATCHMEN #1</h3>
+                                <div class="comic-meta">
+                                    <span class="me-3"><i class="fas fa-calendar-alt me-1"></i> September 1986</span>
+                                    <span class="me-3"><i class="fas fa-user-edit me-1"></i> Alan Moore & Dave Gibbons</span>
+                                    <span><i class="fas fa-tag me-1"></i> Era Modern</span>
+                                </div>
+                                <p class="comic-description">
+                                    Isu pertama dari serial terbatas yang mengubah segalanya yang mendekonstruksi tropes superhero. 
+                                    Berlatar di tahun 1985 alternatif di mana superhero ada tetapi dilarang, Watchmen mengeksplorasi 
+                                    tema kompleks tentang kekuasaan, moralitas, dan sifat manusia.
+                                </p>
+                                <div class="comic-highlights">
+                                    <h6><i class="fas fa-star me-2"></i>Fitur Utama:</h6>
+                                    <ul class="mb-0">
+                                        <li>Mendekonstruksi genre superhero</li>
+                                        <li>Memenangkan Hugo Award (satu-satunya graphic novel yang melakukannya)</li>
+                                        <li>100 Novel Terbaik Majalah Time</li>
+                                        <li>Layout grid 9-panel yang inovatif</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-dc mt-3" onclick="showComicDetails('Watchmen #1', 'Watchmen #1 oleh Alan Moore dan Dave Gibbons adalah isu pertama dari apa yang dianggap sebagai graphic novel terhebat sepanjang masa. Watchmen mendekonstruksi tropes superhero dengan menyajikan karakter yang cacat dan kompleks dalam dunia yang bermoral ambigu.')">
+                                    <i class="fas fa-info-circle me-2"></i> Lihat Detail Lengkap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- JavaScript Time Display -->
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <div class="time-display">
+                    <div class="time-title">
+                        <i class="fas fa-clock me-2"></i> Tanggal & Waktu Saat Ini
+                    </div>
+                    <div id="current-time">Memuat waktu...</div>
+                    <div class="mt-3">
+                        <small class="text-muted">Display waktu JavaScript sesuai persyaratan tugas</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+     <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>DC Comics Universe</h5>
+                    <p>Exploring the world of heroes and legends since 1934.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        &copy; <span id="current-year"></span> Muhammad Alfi Surur - 251011700307 - 01SIFP005<br>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Function to update current time
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            
+            const timeString = now.toLocaleDateString('id-ID', options);
+            const timeElement = document.getElementById('current-time');
+            
+            if (timeElement) {
+                timeElement.textContent = timeString;
+            }
+        }
+        
+        // Function to set current year in footer
+        function setCurrentYear() {
+            const yearElement = document.getElementById('current-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+        }
+        
+        // Function to show comic details in modal (SIMPLE VERSION)
+        function showComicDetails(title, description) {
+            // Simple alert for now
+            alert(`${title}\n\n${description}\n\nKlik OK untuk menutup.`);
+        }
+        
+        // Function to filter comics by category
+        function setupFilter() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const comicItems = document.querySelectorAll('.comic-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter items
+                    comicItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update time immediately and every second
+            updateTime();
+            setInterval(updateTime, 1000);
+            
+            // Set current year
+            setCurrentYear();
+            
+            // Setup filter functionality
+            setupFilter();
+            
+            // Set active nav link
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
